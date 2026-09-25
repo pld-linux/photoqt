@@ -1,0 +1,12 @@
+# PLD resvg-devel installs resvg.h directly in /usr/include
+--- photoqt-5.4.1/cplusplus/images/plugins/pqc_imageplugin_resvg.cpp.orig
++++ photoqt-5.4.1/cplusplus/images/plugins/pqc_imageplugin_resvg.cpp
+@@ -32,7 +32,7 @@
+ #ifdef PQMRESVG_QT
+ #include <ResvgQt.h>
+ #else
+-#include <resvg/resvg.h>
++#include <resvg.h>
+ #endif
+ #endif
+ 

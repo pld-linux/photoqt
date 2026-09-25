@@ -1,0 +1,22 @@
+# CMAKE_INSTALL_LIBDIR may be absolute (PLD passes /usr/lib64), so PREFIX/LIBDIR yields /usr//usr/lib64
+--- photoqt-5.4.1/CMakeLists.txt.orig
++++ photoqt-5.4.1/CMakeLists.txt
+@@ -911,6 +911,7 @@
+     # This avoids hardcoding 'lib' as subdir for the shared libraries
+     include(GNUInstallDirs)
+     target_compile_definitions(photoqt PRIVATE PQMSHAREDLIBDIR="${CMAKE_INSTALL_LIBDIR}")
++    target_compile_definitions(photoqt PRIVATE PQMFULLSHAREDLIBDIR="${CMAKE_INSTALL_FULL_LIBDIR}")
+ 
+     if(TARGET yaml-cpp::yaml-cpp)
+         target_link_libraries(photoqt PRIVATE yaml-cpp::yaml-cpp)
+--- photoqt-5.4.1/cplusplus/extensions/pqc_extensionshandler.cpp.orig
++++ photoqt-5.4.1/cplusplus/extensions/pqc_extensionshandler.cpp
+@@ -117,7 +117,7 @@
+         const QStringList checkDirs = {PQCConfigFiles::get().EXTENSION_DATA_DIR(),
+                                        m_systemExtensionDir};
+       #else
+-        m_systemExtensionDir = QString(PQMINSTALLPREFIX) % "/" % QString(PQMSHAREDLIBDIR) % "/PhotoQt/extensions";
++        m_systemExtensionDir = QString(PQMFULLSHAREDLIBDIR) % "/PhotoQt/extensions";
+         const QStringList checkDirs = {PQCConfigFiles::get().EXTENSION_DATA_DIR(),
+                                        m_systemExtensionDir};
+       #endif

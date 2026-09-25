@@ -1,0 +1,15 @@
+# upstream turns off a requested feature whose dependency is missing or broken instead of failing
+--- photoqt-5.4.1/CMakeLists.txt.orig
++++ photoqt-5.4.1/CMakeLists.txt
+@@ -1191,6 +1191,11 @@
+     message("")
+ endif()
+ 
++list(LENGTH STATUS_FORMATS_FAILED formatsfailedlength)
++if(failedlength GREATER 0 OR formatsfailedlength GREATER 0)
++    message(FATAL_ERROR "** Requested options could not be enabled: ${STATUS_FORMATS_FAILED} ${STATUS_FAILED}")
++endif()
++
+ 
+ if(_WITH_EXTENSIONS_SUPPORT)
+     message("")
