@@ -20,6 +20,7 @@ Source0:	https://photoqt.org/downloads/source/%{name}-%{version}.tar.gz
 Patch0:		%{name}-extensions-libdir.patch
 Patch1:		%{name}-requested-features.patch
 Patch2:		%{name}-resvg-include.patch
+Patch3:		resvg-pkgconfig.patch
 URL:		https://photoqt.org/
 BuildRequires:	DevIL-devel
 %{?with_gmagick:BuildRequires:	GraphicsMagick-c++-devel}
@@ -90,6 +91,7 @@ Prosta, ale mająca duże możliwości przeglądarka obrazków oparta na Qt.
 %patch -P 0 -p1
 %patch -P 1 -p1
 %patch -P 2 -p1
+%patch -P 3 -p1
 
 %build
 # upstream uses NDEBUG as its release switch: without it the build directory

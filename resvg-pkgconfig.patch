@@ -1,0 +1,28 @@
+--- photoqt-5.4.1/CMakeLists.txt.orig	2026-12-30 20:39:23.870869293 +0100
++++ photoqt-5.4.1/CMakeLists.txt	2026-12-30 23:52:34.482299563 +0100
+@@ -873,11 +873,20 @@
+ 
+ if(_WITH_RESVG)
+     list(APPEND STATUS_FORMATS_ENABLED "resvg")
+-    target_link_libraries(photoqt PRIVATE "resvg")
+-    target_compile_definitions(photoqt PRIVATE PQMRESVG)
+-    find_file(RESVGQTINC "ResvgQt.h" PATHS ${INCLUDE_DIRECTORIES})
+-    if(EXISTS ${RESVGQTINC})
+-        target_compile_definitions(photoqt PRIVATE PQMRESVG_QT)
++    find_package(PkgConfig)
++    if(PkgConfig_FOUND)
++        pkg_search_module(RESVG resvg)
++    endif()
++    if(RESVG_FOUND)
++        target_include_directories(photoqt PRIVATE "${RESVG_INCLUDE_DIRS}")
++        target_link_libraries(photoqt PRIVATE "${RESVG_LIBRARIES}")
++    else()
++        target_link_libraries(photoqt PRIVATE "resvg")
++        target_compile_definitions(photoqt PRIVATE PQMRESVG)
++        find_file(RESVGQTINC "ResvgQt.h" PATHS ${INCLUDE_DIRECTORIES})
++        if(EXISTS ${RESVGQTINC})
++            target_compile_definitions(photoqt PRIVATE PQMRESVG_QT)
++        endif()
+     endif()
+ else()
+     if(WITH_RESVG)
